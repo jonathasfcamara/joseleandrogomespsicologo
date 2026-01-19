@@ -194,12 +194,12 @@ header {
 }
 
 .specialty-card {
-    position: relative; /* Referência para o texto absoluto */
+    position: relative;
     background: var(--white);
     border-radius: var(--radius-card);
     overflow: hidden;
     box-shadow: 0 5px 15px rgba(0,0,0,0.05);
-    height: 380px; /* Altura definida para o card */
+    height: 380px;
 }
 
 .specialty-card img {
@@ -207,6 +207,11 @@ header {
     height: 100%;
     object-fit: cover;
     display: block;
+    transition: transform 0.5s ease;
+}
+
+.specialty-card:hover img {
+    transform: scale(1.1);
 }
 
 .card-content {
@@ -217,13 +222,11 @@ header {
     height: 100%;
     display: flex;
     flex-direction: column;
-    justify-content: flex-end; /* Texto na parte inferior */
+    justify-content: flex-end;
     padding: 30px 25px;
-    
-    /* Gradiente para legibilidade do texto branco */
     background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.4) 50%, transparent 100%);
     color: #ffffff;
-    pointer-events: none; /* Garante que cliques passem para o card se necessário */
+    pointer-events: none;
 }
 
 .card-content h3 {
@@ -231,13 +234,6 @@ header {
     font-size: 1.6rem;
     margin-bottom: 10px;
     text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
-}
-
-.card-content p {
-    color: rgba(255, 255, 255, 0.95);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin: 0;
 }
 
 /* ==========================================================================
@@ -289,7 +285,7 @@ header {
 }
 
 /* ==========================================================================
-    RODAPÉ (FOOTER)
+    RODAPÉ (FOOTER) - CORREÇÕES DE ALINHAMENTO E ANIMAÇÃO
    ========================================================================== */
 
 .footer-wrapper {
@@ -326,53 +322,92 @@ header {
     padding: 50px 0;
 }
 
+.footer-col {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start; /* Alinhamento padrão esquerda */
+}
+
 .footer-col h4 {
     margin-bottom: 20px;
     color: var(--white);
 }
 
+.footer-col ul li {
+    margin-bottom: 10px;
+}
+
 .footer-col ul li a {
     color: #ffffff !important;
     opacity: 0.8;
+    transition: 0.3s ease;
+    display: inline-block;
+}
+
+.footer-col ul li a:hover {
+    opacity: 1;
+    color: var(--accent) !important;
+    transform: translateX(5px); /* Leve deslocamento no hover */
 }
 
 .contact-item {
     display: flex;
     align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
+    justify-content: flex-start; 
+    gap: 12px;                  
+    margin-bottom: 15px;
+    width: 100%;
+    text-align: left;
 }
 
 .social-footer-icons {
     display: flex;
+    justify-content: flex-start;
     gap: 15px;
     font-size: 1.4rem;
 }
 
 .social-footer-icons a {
     color: white !important;
+    transition: all 0.3s ease;
+    display: inline-block;
+}
+
+.social-footer-icons a:hover {
+    color: var(--accent) !important;
+    transform: translateY(-5px); /* Sobe um pouco no hover */
 }
 
 /* ==========================================================================
-    BOTÕES E FIXOS
+    BOTÕES COM DEGRADÊ
    ========================================================================== */
 
 .btn-cta {
-    background: var(--whatsapp-blue);
+    background: linear-gradient(135deg, #007bff 0%, #0056b3 100%);
     color: white !important;
-    padding: 14px 28px;
-    border-radius: 6px;
+    padding: 10px 20px; /* Diminuído de 14px 28px para 10px 20px */
+    border-radius: 8px;
     font-weight: 700;
+    font-size: 0.9rem;  /* Adicionado para reduzir levemente o texto */
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;           /* Reduzido o espaço entre ícone e texto */
+    border: none;
+    box-shadow: 0 4px 15px rgba(0, 123, 255, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-cta:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.4);
+    filter: brightness(1.1);
 }
 
 .whatsapp-float {
     position: fixed;
     bottom: 20px;
     right: 20px;
-    background: var(--whatsapp-blue);
+    background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
     color: white !important;
     width: 55px;
     height: 55px;
@@ -382,10 +417,16 @@ header {
     align-items: center;
     font-size: 28px;
     z-index: 2000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) rotate(5deg);
 }
 
 /* ==========================================================================
-    RESPONSIVIDADE
+    RESPONSIVIDADE (MOBILE)
    ========================================================================== */
 
 @media (max-width: 992px) {
@@ -394,7 +435,27 @@ header {
         text-align: center;
     }
     .hero-flex { flex-direction: column-reverse; }
-    .footer-col { align-items: center; }
+    
+    /* Centralização Responsiva do Footer */
+    .footer-col { 
+        align-items: center; 
+        text-align: center;
+    }
+    
+    .footer-col h4 {
+        text-align: center;
+        width: 100%;
+    }
+
+    .contact-item {
+        justify-content: center;
+        text-align: center;
+    }
+
+    .social-footer-icons {
+        justify-content: center;
+        margin-top: 20px;
+    }
 }
 
 @media (max-width: 768px) {
