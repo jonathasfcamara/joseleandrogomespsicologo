@@ -425,6 +425,28 @@ header {
     transform: scale(1.1) rotate(5deg);
 }
 
+/* Container principal do rodapé */
+.footer-bottom { 
+    text-align: center; 
+    padding: 20px 0; 
+    border-top: 1px solid #111; /* Linha sutil superior */
+    color: #555555;             /* Cor cinza discreta */
+    font-size: 0.75rem;         /* Tamanho da fonte reduzido */
+}
+
+/* Estilo do link (mesma cor do texto e sublinhado) */
+.footer-studio-link {
+    color: #555555 !important; 
+    text-decoration: underline !important; 
+    display: inline !important; 
+    transition: 0.3s;
+}
+
+/* Efeito de destaque ao passar o mouse */
+.footer-studio-link:hover {
+    color: #008cff !important; /* Muda para azul ou sua cor primária */
+}
+
 /* ==========================================================================
     RESPONSIVIDADE (MOBILE)
    ========================================================================== */
